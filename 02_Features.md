@@ -3,6 +3,9 @@
 - [Features](#features)
   - [Routing](#routing)
     - [Nested Routing - Widget Update](#nested-routing---widget-update)
+    - [What is it](#what-is-it)
+      - [Example](#example)
+      - [To use the nested routing](#to-use-the-nested-routing)
   - [Context-less Navigation](#context-less-navigation)
   - [Params](#params)
   - [Redirecting](#redirecting)
@@ -12,7 +15,49 @@
 
 ### Nested Routing - Widget Update
 
-To use the nested routing:
+### What is it
+
+There are cases when we need to change the route of the application without changing the entire page and without losing the state of the current page simply i want to update a part in it with a new route (common case is bottom navigation bar, sidebar in a dashboard, etc). That was so hard to accomplish in flutter unit now.
+
+#### Example
+
+We have this page that show us the orders
+https://routerexample.qlevar.de/#/dashboard/orders/
+the code for this page is [here](https://github.com/SchabanBo/qlevar_router/blob/master/example/lib/screens/dashboard/orders.dart)
+
+now click on any order (lets say order 3) to see the info for it and you will be navigate to new a route
+https://routerexample.qlevar.de/#/dashboard/orders/3
+
+lets take a look on the time when the page was created (the time is next to the `Order` word in the top center)
+when you navigate between the orders the time doesn't change because the state of the order page doesn't change we did not use any state management here (The widget is Stateless) we just navigate in the child in it.
+
+and the routes for this page are defined lis this
+
+```dart
+ QRoute(
+  name: dashboard,
+  path: '/dashboard',
+  page: (childRouter) => DashboardScreen(childRouter),
+  children: [
+    QRoute(
+    name: orders,
+    path: '/orders',
+    page: (child) => OrdersScreen(child),
+    children: [
+      QRoute(
+          name: ordersDetails,
+          path: '/:orderId',
+          pageType: QRSlidePage(
+            transitionDurationmilliseconds: 500,
+            offset: Offset(1, 0),
+          ),
+          page: (child) => OrderDetails()),
+    ])
+  ])
+
+```
+
+#### To use the nested routing
 
 - Define the children for a route with [QRoute](#QRoute) or [QRouteBuilder](#QRouteBuilder)
 
@@ -132,5 +177,20 @@ or it takes `null` so the page can be accessed.
 ## Not found page
 
 you can set your custom not found page to show it whenever page was not found, or a default one will be set.
+
+to define you custom not found page just add a route with the path '/notfound' in the main routes
+
+```dart
+ final routes = <QRouteBase>[
+    QRoute(
+        name: 'Home',
+        path: '/home',
+        page: (childRouter) => HomeScreen(childRouter)),
+    QRoute(
+        name: 'Not Found',
+        path: '/notfound',
+        page: (_) => NotFoundPage()),
+  ];
+```
 
 **Note:** the route to the not found page must be `/notfound`.
