@@ -84,8 +84,8 @@ and the routes for this page are defined lis this
 
 ```dart
 class ItemsScreen extends StatelessWidget {
-  final QRouter routerChild;
-  ItemsScreen(this.routerChild);
+  final QRouteChild child;
+  ItemsScreen(this.child);
 
   final database = Get.find<Database>();
 
@@ -98,7 +98,7 @@ class ItemsScreen extends StatelessWidget {
           // any code or widgets you want
           // ...
 
-          routerChild,
+          child.childRouter,
         ],
       ),
     );
