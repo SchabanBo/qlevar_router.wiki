@@ -2,6 +2,7 @@
 
 - [Define Routes](#define-routes)
   - [QRoute](#qroute)
+    - [QRouteChild](#qroutechild)
   - [QRouteBuilder](#qroutebuilder)
 
 ## QRoute
@@ -12,10 +13,10 @@ The name of the route
 The path of this route
 - **page**:
 The page to show, a normal widget.
-It give the child router to place it in the parent page where it needed
+It gives [QRouteChild](#qroutechild) to use it in the parent page where it needed
 when the route has no children it give null.
 - **onInit**: a function to do what you need before initializing the route.
-- **onDispose**: a function to do what you need before disposing the route. for example `onInit`and `onDispose` are very useful to use with Getx.
+- **onDispose**: a function to do what you need before disposing the route. for example For example `onInit`and `onDispose` are very useful to use with Getx.
   
   ```dart
   QRoute(
@@ -33,15 +34,15 @@ it gives the called path and takes the new path to navigate to, give it null whe
 
 ```dart
    QRoute(
-        name: 'Dashboard',
-        path: '/dashboard',
-        page: (childRouter) => DashboardScreen(childRouter),
+        name: 'Home',
+        path: '/home',
+        page: (childRouter) => HomeScreen(childRouter),
         redirectGuard: (path)=> AuthService().isLoggedIn? null: '/login',
         children: [
           QRoute(
-              name: 'Dashboard Main',
+              name: 'Home Main',
               path: '/',
-              page: (child) => DashboardContent()),
+              page: (child) => HomeContent()),
           QRoute(
               name: 'Items',
               path: '/items',
@@ -76,6 +77,13 @@ it gives the called path and takes the new path to navigate to, give it null whe
 
 ```
 
+### QRouteChild
+
+this object will be given from the QRoute.page function and it contains:
+
+- **ChildRouter:** a widget to place it in your page where you want the children of this route to be displayed. The widget updates according to route.
+- **child:** the `QRoute` route that is currently displayed. it can be only a child from the parent route.
+
 ## QRouteBuilder
 
 When you work on a large project the router class will start to get too big and messy and here when `QRouteBuilder` come to help.
@@ -108,14 +116,14 @@ class OrdersRoutes extends QRouteBuilder {
 // Link it to the root route or as child to another page
   final routes = <QRouteBase>[
     QRoute(
-        name: dashboard,
-        path: '/dashboard',
-        page: (childRouter) => DashboardScreen(childRouter),
+        name: home,
+        path: '/home',
+        page: (childRouter) => HomeScreen(childRouter),
         children: [
           QRoute(
-              name: dashboardMain,
+              name: homeMain,
               path: '/',
-              page: (child) => DashboardContent()),      
+              page: (child) => HomeContent()),      
           OrdersRoutes(), // Here is the call
         ])
   );

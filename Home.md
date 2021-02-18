@@ -19,7 +19,6 @@ The most cool feature for this package is [Nested Routing - Widget Update](02_Fe
   - [QRoute](03_DefineRoutes#QRoute)
   - [QRouteBuilder](03_DefineRoutes#QRouteBuilder)
 - [Navigate](04_Navigate)
-  - QR.to()
-  - QR.toName()
-  - Use cases
+  - [QR.to](04_Navigate#qrto)
+  - [QR.toName](04_Navigate#qrtoname)
 - [Other](05_Other)

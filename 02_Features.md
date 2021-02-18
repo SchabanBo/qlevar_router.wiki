@@ -17,16 +17,16 @@
 
 ### What is it
 
-There are cases when we need to change the route of the application without changing the entire page and without losing the state of the current page simply i want to update a part in it with a new route (common case is bottom navigation bar, sidebar in a dashboard, etc). That was so hard to accomplish in flutter unit now.
+There are cases when we need to change the route of the application without changing the entire page and without losing the state of the current page simply i want to update a part in it with a new route (common case is bottom navigation bar, sidebar in a home, etc). That was so hard to accomplish in flutter unit now.
 
 #### Example
 
 We have this page that show us the orders
-https://routerexample.qlevar.de/#/dashboard/orders/
-the code for this page is [here](https://github.com/SchabanBo/qlevar_router/blob/master/example/lib/screens/dashboard/orders.dart)
+https://routerexample.qlevar.de/#/home/orders/
+the code for this page is [here](https://github.com/SchabanBo/qlevar_router/blob/master/example/lib/screens/home/orders.dart)
 
 now click on any order (lets say order 3) to see the info for it and you will be navigate to new a route
-https://routerexample.qlevar.de/#/dashboard/orders/3
+https://routerexample.qlevar.de/#/home/orders/3
 
 lets take a look on the time when the page was created (the time is next to the `Order` word in the top center)
 when you navigate between the orders the time doesn't change because the state of the order page doesn't change we did not use any state management here (The widget is Stateless) we just navigate in the child in it.
@@ -35,9 +35,9 @@ and the routes for this page are defined lis this
 
 ```dart
  QRoute(
-  name: dashboard,
-  path: '/dashboard',
-  page: (childRouter) => DashboardScreen(childRouter),
+  name: home,
+  path: '/home',
+  page: (childRouter) => HomeScreen(childRouter),
   children: [
     QRoute(
     name: orders,
@@ -119,12 +119,12 @@ if you need to route to new page simply
 ```dart
 
   // white the path to the page
-  QR.to('/dashboard/items');
+  QR.to('/home/items');
 
   // OR
   
-  // Here the path of the route is '/dashboard/items/:itemId' and the QRoute.name = 'Item Page'
-  // and the result is '/dashboard/items/3'
+  // Here the path of the route is '/home/items/:itemId' and the QRoute.name = 'Item Page'
+  // and the result is '/home/items/3'
   QR.toName('Item Page', params:{'itemId':3})
 ```
 
@@ -154,7 +154,7 @@ final orderId = QR.params['orderId'].toString()
 - or als query param
 
 ```dart
- QR.to('/dashboard/items/details?itemName=${e.name}&numbers=[2,6,7]')
+ QR.to('/home/items/details?itemName=${e.name}&numbers=[2,6,7]')
 
 // and this receive it in your page
 final itemName = QR.params['itemName'].toString()
@@ -170,7 +170,7 @@ or it takes `null` so the page can be accessed.
 
 ```dart
  QRoute(
-    path: '/dashboard',
+    path: '/home',
     redirectGuard: (path)=> AuthService().isLoggedIn? null: '/login' )
 ```
 
